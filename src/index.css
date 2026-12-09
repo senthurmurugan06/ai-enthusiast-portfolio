@@ -1,0 +1,398 @@
+@import "tailwindcss";
+
+/* --------------------------------------------------------------------------
+   Design tokens — extracted from the reference design
+   -------------------------------------------------------------------------- */
+@theme {
+  --color-void: #050816;
+  --color-abyss: #090d22;
+  --color-panel: #0b1130;
+  --color-neon: #8b2cff;
+  --color-electric: #1677ff;
+  --color-cyan: #00d9ff;
+  --color-ink: #f5f7ff;
+  --color-muted: #aab5d1;
+
+  --font-display: "Orbitron", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-void);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background: rgba(139, 44, 255, 0.45);
+    color: #ffffff;
+  }
+
+  /* Futuristic scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #050816;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, rgba(0, 217, 255, 0.5), rgba(139, 44, 255, 0.5));
+    border-radius: 999px;
+    border: 2px solid #050816;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, rgba(0, 217, 255, 0.8), rgba(139, 44, 255, 0.8));
+  }
+
+  :focus-visible {
+    outline: 2px solid #00d9ff;
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  canvas {
+    display: block;
+    touch-action: pan-y;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Component classes live in the components layer so Tailwind utilities
+   (which sit in a later layer) can still override them.
+   -------------------------------------------------------------------------- */
+@layer components {
+  /* --------------------------------------------------------------------
+     Glassmorphism
+     -------------------------------------------------------------------- */
+  .glass {
+  background:
+    linear-gradient(158deg, rgba(20, 28, 64, 0.72) 0%, rgba(9, 13, 34, 0.6) 60%, rgba(11, 17, 48, 0.55) 100%);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border: 1px solid rgba(146, 174, 255, 0.14);
+  box-shadow:
+    0 24px 60px -28px rgba(0, 0, 0, 0.9),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+.glass-soft {
+  background: linear-gradient(158deg, rgba(17, 24, 58, 0.55), rgba(9, 13, 34, 0.42));
+  backdrop-filter: blur(12px) saturate(130%);
+  -webkit-backdrop-filter: blur(12px) saturate(130%);
+  border: 1px solid rgba(146, 174, 255, 0.12);
+}
+
+.glass-hover {
+  transition:
+    border-color 0.35s ease,
+    box-shadow 0.35s ease,
+    transform 0.35s ease,
+    background 0.35s ease;
+}
+.glass-hover:hover {
+  border-color: rgba(0, 217, 255, 0.45);
+  box-shadow:
+    0 0 0 1px rgba(0, 217, 255, 0.22),
+    0 30px 60px -30px rgba(139, 44, 255, 0.75),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* Animated neon hairline border used on feature cards */
+.neon-edge {
+  position: relative;
+}
+.neon-edge::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgba(0, 217, 255, 0.75),
+    rgba(22, 119, 255, 0.35) 35%,
+    rgba(139, 44, 255, 0.75) 70%,
+    rgba(0, 217, 255, 0.5)
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0.55;
+  transition: opacity 0.35s ease;
+}
+.neon-edge:hover::before {
+  opacity: 1;
+}
+
+/* --------------------------------------------------------------------------
+   Typography helpers
+   -------------------------------------------------------------------------- */
+.text-gradient {
+  background: linear-gradient(96deg, #00d9ff 0%, #1677ff 42%, #8b2cff 85%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-gradient-warm {
+  background: linear-gradient(96deg, #f5f7ff 0%, #00d9ff 45%, #8b2cff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: #00d9ff;
+}
+
+/* --------------------------------------------------------------------------
+   Buttons
+   -------------------------------------------------------------------------- */
+.btn-primary {
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(115deg, #8b2cff 0%, #1677ff 52%, #00d9ff 100%);
+  color: #ffffff;
+  box-shadow:
+    0 10px 30px -12px rgba(139, 44, 255, 0.85),
+    0 0 0 1px rgba(255, 255, 255, 0.12) inset;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    filter 0.25s ease;
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+  box-shadow:
+    0 18px 40px -14px rgba(139, 44, 255, 0.95),
+    0 0 24px rgba(0, 217, 255, 0.45),
+    0 0 0 1px rgba(255, 255, 255, 0.18) inset;
+}
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-ghost {
+  background: rgba(11, 17, 48, 0.5);
+  border: 1px solid rgba(146, 174, 255, 0.28);
+  color: #f5f7ff;
+  backdrop-filter: blur(10px);
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease,
+    background 0.25s ease;
+}
+.btn-ghost:hover {
+  border-color: rgba(0, 217, 255, 0.65);
+  background: rgba(0, 217, 255, 0.08);
+  box-shadow: 0 0 24px -6px rgba(0, 217, 255, 0.55);
+  transform: translateY(-2px);
+}
+
+/* Pulsing halo behind the primary CTA */
+.halo {
+  position: absolute;
+  inset: -6px;
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(115deg, #8b2cff, #00d9ff);
+  filter: blur(18px);
+  opacity: 0.5;
+  animation: halo-pulse 3.4s ease-in-out infinite;
+}
+
+/* --------------------------------------------------------------------------
+   Backgrounds / decoration
+   -------------------------------------------------------------------------- */
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(102, 143, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(102, 143, 255, 0.07) 1px, transparent 1px);
+  background-size: 58px 58px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 35%, #000 15%, transparent 78%);
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 35%, #000 15%, transparent 78%);
+}
+
+.noise::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.045;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.scanlines {
+  background-image: repeating-linear-gradient(
+    180deg,
+    rgba(0, 217, 255, 0.05) 0px,
+    rgba(0, 217, 255, 0.05) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+}
+
+/* --------------------------------------------------------------------------
+   Animation keyframes
+   -------------------------------------------------------------------------- */
+@keyframes halo-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.97);
+  }
+  50% {
+    opacity: 0.65;
+    transform: scale(1.03);
+  }
+}
+
+@keyframes float-y {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+}
+.animate-float {
+  animation: float-y 6s ease-in-out infinite;
+}
+
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.animate-spin-slow {
+  animation: spin-slow 18s linear infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -220% 0;
+  }
+  100% {
+    background-position: 220% 0;
+  }
+}
+.animate-shimmer {
+  background-image: linear-gradient(
+    100deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.16) 45%,
+    transparent 70%
+  );
+  background-size: 220% 100%;
+  animation: shimmer 5.5s linear infinite;
+}
+
+@keyframes blink-dot {
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 10px 2px rgba(0, 217, 255, 0.9);
+  }
+  50% {
+    opacity: 0.35;
+    box-shadow: 0 0 4px 0 rgba(0, 217, 255, 0.4);
+  }
+}
+.animate-blink {
+  animation: blink-dot 2.2s ease-in-out infinite;
+}
+
+/* --------------------------------------------------------------------------
+   Skill cards — neon accent glow driven by the technology's brand colour
+   -------------------------------------------------------------------------- */
+.skill-card {
+  will-change: transform;
+  transition:
+    transform 0.3s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+.skill-card:hover,
+.skill-card:focus-within {
+  border-color: color-mix(in srgb, var(--accent, #00d9ff) 55%, transparent);
+  box-shadow:
+    0 0 36px -10px var(--accent, #00d9ff),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+.skill-logo {
+  transition:
+    transform 0.35s ease,
+    filter 0.35s ease;
+}
+.skill-card:hover .skill-logo,
+.skill-card:focus-within .skill-logo {
+  transform: translateY(-5px) scale(1.08);
+  filter: drop-shadow(0 0 12px var(--accent, #00d9ff));
+}
+
+/* Social profile buttons */
+.social-btn {
+  display: grid;
+  place-items: center;
+  height: 2.75rem;
+  width: 2.75rem;
+  border-radius: 9999px;
+  color: var(--color-muted);
+  background: linear-gradient(158deg, rgba(17, 24, 58, 0.55), rgba(9, 13, 34, 0.42));
+  border: 1px solid rgba(146, 174, 255, 0.16);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition:
+    color 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.3s ease,
+    opacity 0.3s ease;
+}
+.social-btn:hover {
+  color: #00d9ff;
+  border-color: rgba(0, 217, 255, 0.6);
+  box-shadow: 0 0 24px -8px rgba(0, 217, 255, 0.95);
+  transform: translateY(-3px);
+}
+} /* end @layer components */
+
+/* --------------------------------------------------------------------------
+   Accessibility — honour reduced motion preferences
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,62 @@
+================================================================================
+                              AI  ENTHUSIAST
+           Computer Science & Engineering  |  AI & Machine Learning  |  Developer
+                              Chennai, India
+================================================================================
+
+  Email     : [ add your address in src/data/site.ts ]
+  GitHub    : [ add your profile URL in src/data/socialLinks.ts ]
+  LinkedIn  : [ add your profile URL in src/data/socialLinks.ts ]
+
+--------------------------------------------------------------------------------
+SUMMARY
+--------------------------------------------------------------------------------
+  Computer Science and Engineering enthusiast with a strong interest in
+  Artificial Intelligence, Machine Learning and modern web technologies.
+  Passionate about building innovative solutions and exploring new
+  technologies to solve real-world problems.
+
+--------------------------------------------------------------------------------
+EDUCATION
+--------------------------------------------------------------------------------
+  Computer Science & Engineering
+  Specialisation focus: Artificial Intelligence & Machine Learning
+
+--------------------------------------------------------------------------------
+TECHNICAL SKILLS
+--------------------------------------------------------------------------------
+  Languages        : Python, C++
+  Deep Learning    : TensorFlow, PyTorch
+  Web Development  : React, Next.js, TypeScript
+  Data & ML        : Data Science, Exploratory Data Analysis
+  Databases        : SQL
+
+--------------------------------------------------------------------------------
+FEATURED PROJECT
+--------------------------------------------------------------------------------
+  Brain Tumor Segmentation                              AI/ML · Deep Learning
+                                                        Medical Imaging
+  Hybrid nnU-Net + Contextual Transformer architecture
+  Combines the proven nnU-Net segmentation framework with a contextual
+  transformer component so the model captures wider anatomical context
+  while segmenting brain tumours from MRI scans.
+
+--------------------------------------------------------------------------------
+RESEARCH INTERESTS
+--------------------------------------------------------------------------------
+  - Medical image analysis and computer-aided diagnosis
+  - Attention mechanisms for dense prediction tasks
+  - Reliable, interpretable deep learning for high-stakes applications
+  - Hybrid architectures that combine convolutional and transformer design
+
+--------------------------------------------------------------------------------
+TOOLS & FRAMEWORKS
+--------------------------------------------------------------------------------
+  Python · TensorFlow · PyTorch · C++ · React · Next.js · SQL
+  Git · Linux · Jupyter · NumPy · pandas
+
+================================================================================
+  This is a configurable placeholder resume. Replace the contact details above
+  with your own before sharing — every value is driven by src/data/site.ts and
+  src/data/socialLinks.ts.
+================================================================================
