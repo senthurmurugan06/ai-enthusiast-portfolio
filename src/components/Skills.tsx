@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react'
 import { skills } from '../data/skills'
 import type { Skill } from '../data/skills'
+import { siteConfig } from '../data/site'
 import { Reveal } from './Reveal'
 import { SectionHeading } from './SectionHeading'
 import { useTilt } from '../hooks/useTilt'
@@ -67,6 +68,27 @@ export function Skills() {
             <SkillCard key={skill.id} skill={skill} index={index} />
           ))}
         </div>
+
+        {/* Supporting libraries & tools from the resume */}
+        <Reveal delay={0.1}>
+          <div className="glass mt-6 rounded-3xl p-6 sm:p-8">
+            <h3 className="font-display text-lg font-bold text-ink">Libraries &amp; Tools</h3>
+            <ul className="mt-5 flex flex-wrap gap-2.5" aria-label="Libraries and tools">
+              {siteConfig.tools.map((tool) => (
+                <li
+                  key={tool}
+                  className="glass-soft rounded-full px-4 py-2 font-mono text-[0.7rem] tracking-[0.14em] text-ink/85 uppercase transition-all duration-300 hover:border-cyan/50 hover:text-cyan"
+                >
+                  {tool}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-5 text-[0.85rem] leading-relaxed text-muted/85">
+              Proficiency levels are not inflated on this site — what you see is what I have used
+              in coursework and projects.
+            </p>
+          </div>
+        </Reveal>
       </div>
     </section>
   )

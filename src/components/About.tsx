@@ -1,8 +1,9 @@
 import { lazy, Suspense } from 'react'
-import { ArrowRight, Brain, CodeXml, GraduationCap } from 'lucide-react'
+import { ArrowRight, Brain, CodeXml, GraduationCap, Landmark } from 'lucide-react'
 import { GlowButton } from './GlowButton'
 import { Reveal } from './Reveal'
 import { SectionHeading } from './SectionHeading'
+import { siteConfig } from '../data/site'
 
 // 3D laptop is decorative — only fetched when the About section is in play.
 const FloatingLaptop = lazy(() =>
@@ -10,9 +11,9 @@ const FloatingLaptop = lazy(() =>
 )
 
 const facts = [
-  { icon: GraduationCap, label: 'Computer Science & Engineering' },
-  { icon: Brain, label: 'AI & Machine Learning Enthusiast' },
-  { icon: CodeXml, label: 'Software Developer' },
+  { icon: Brain, label: 'AI / Deep Learning · Medical Image Analysis' },
+  { icon: CodeXml, label: 'Software Developer · React, Python, TypeScript' },
+  { icon: GraduationCap, label: 'Open to freelance projects & research collaboration' },
 ]
 
 const canvasFallback = (
@@ -74,13 +75,34 @@ export function About() {
               {/* --------------------------- copy ---------------------------- */}
               <div>
                 <p className="text-base leading-relaxed text-muted sm:text-lg">
-                  I am a passionate Computer Science and Engineering enthusiast, with a strong
-                  interest in Artificial Intelligence, Machine Learning and modern web technologies.
-                  I love building innovative solutions and exploring new technologies to solve
-                  real-world problems.
+                  <span className="font-semibold text-ink">{siteConfig.fullName}</span> —{' '}
+                  {siteConfig.profile}
                 </p>
 
-                <ul className="mt-8 space-y-3.5">
+                {/* Education */}
+                <div className="mt-7 space-y-3">
+                  {siteConfig.education.map((entry) => (
+                    <div
+                      key={entry.degree}
+                      className="glass-soft flex flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded-xl px-4 py-3.5"
+                    >
+                      <span className="flex items-center gap-3">
+                        <Landmark size={16} className="shrink-0 text-cyan" aria-hidden />
+                        <span className="text-[0.93rem] font-medium text-ink/90">
+                          {entry.degree}
+                        </span>
+                      </span>
+                      <span className="text-right">
+                        <span className="block font-mono text-[0.78rem] font-bold tracking-wider text-cyan">
+                          {entry.result}
+                        </span>
+                        <span className="block text-[0.72rem] text-muted/80">{entry.note}</span>
+                      </span>
+                    </div>
+                  ))}
+                </div>
+
+                <ul className="mt-7 space-y-3.5">
                   {facts.map((fact) => (
                     <li key={fact.label} className="flex items-center gap-3.5">
                       <span className="glass-soft grid h-10 w-10 shrink-0 place-items-center rounded-xl text-cyan">

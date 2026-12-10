@@ -1,6 +1,7 @@
 import { Brain, BookOpen, Cpu, Layers, Network, Scan, CircleCheck } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { research } from '../data/research'
+import { siteConfig } from '../data/site'
 import { Reveal } from './Reveal'
 import { SectionHeading } from './SectionHeading'
 
@@ -119,22 +120,49 @@ export function Research() {
           </Reveal>
         </div>
 
-        {/* --------------------------- stack chips --------------------------- */}
-        <Reveal delay={0.1}>
-          <div className="glass mt-6 rounded-3xl p-6 sm:p-8">
-            <h3 className="font-display text-lg font-bold text-ink">Technology Stack</h3>
-            <ul className="mt-5 flex flex-wrap gap-2.5" aria-label="Research technology stack">
-              {research.stack.map((technology) => (
-                <li
-                  key={technology}
-                  className="glass-soft rounded-full px-4 py-2 font-mono text-[0.7rem] tracking-[0.14em] text-ink/85 uppercase transition-all duration-300 hover:border-cyan/50 hover:text-cyan"
-                >
-                  {technology}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </Reveal>
+        {/* ------------------ interests + stack chips --------------------- */}
+        <div className="mt-6 grid gap-6 lg:grid-cols-2">
+          <Reveal>
+            <div className="glass h-full rounded-3xl p-6 sm:p-8">
+              <h3 className="font-display text-lg font-bold text-ink">Research Interests</h3>
+              <ul className="mt-5 flex flex-wrap gap-2.5" aria-label="Research interests">
+                {siteConfig.researchInterests.map((interest) => (
+                  <li
+                    key={interest}
+                    className="glass-soft rounded-full px-4 py-2 text-[0.8rem] text-ink/85 transition-all duration-300 hover:border-cyan/50 hover:text-cyan"
+                  >
+                    {interest}
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-5 text-[0.85rem] leading-relaxed text-muted/85">
+                Studied alongside M.E. coursework in Deep Learning for Computer Vision,
+                Human-Centered AI, Advanced Software Testing &amp; Quality Assurance and Green
+                Computing.
+              </p>
+            </div>
+          </Reveal>
+
+          <Reveal delay={0.12}>
+            <div className="glass h-full rounded-3xl p-6 sm:p-8">
+              <h3 className="font-display text-lg font-bold text-ink">Technology Stack</h3>
+              <ul className="mt-5 flex flex-wrap gap-2.5" aria-label="Research technology stack">
+                {research.stack.map((technology) => (
+                  <li
+                    key={technology}
+                    className="glass-soft rounded-full px-4 py-2 font-mono text-[0.7rem] tracking-[0.14em] text-ink/85 uppercase transition-all duration-300 hover:border-cyan/50 hover:text-cyan"
+                  >
+                    {technology}
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-5 text-[0.85rem] leading-relaxed text-muted/85">
+                Status: the segmentation project is at the starting stage — architecture, dataset
+                selection and evaluation design are defined; no experimental results are claimed yet.
+              </p>
+            </div>
+          </Reveal>
+        </div>
       </div>
     </section>
   )

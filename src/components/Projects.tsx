@@ -96,7 +96,7 @@ export function Projects() {
                 </div>
 
                 <span className="absolute bottom-5 left-5 rounded-full bg-void/75 px-3 py-1.5 font-mono text-[0.6rem] tracking-[0.2em] text-muted uppercase ring-1 ring-white/15 backdrop-blur">
-                  {project.imageAlt.length > 0 ? 'MRI · segmentation overlay' : ''}
+                  {project.imageBadge}
                 </span>
               </div>
 

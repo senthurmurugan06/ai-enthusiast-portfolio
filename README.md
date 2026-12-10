@@ -88,11 +88,12 @@ portfolio/
 │   │   ├── og-cover.png        # 1200×630 social card (generated)
 │   │   ├── logos/              # 8 skill logos (simple-icons CC0 + 2 custom SVGs)
 │   │   └── projects/           # project visuals (generated)
-│   └── resume/AI-Enthusiast-Resume.pdf
+│   └── resume/Senthur-Murugan-Resume.pdf   # the real, supplied resume
 ├── scripts/                    # asset generators (Python + Pillow/NumPy)
 │   ├── generate-mri-visual.py
 │   ├── generate-og-cover.py
-│   └── resume.txt              # source for the resume PDF
+│   ├── generate-pdfworld-visual.py
+│   └── resume.txt              # plain-text source (optional resume re-build)
 ├── src/
 │   ├── components/
 │   │   ├── Navbar.tsx  Hero.tsx  About.tsx  Skills.tsx
@@ -120,7 +121,7 @@ Everything personal is data-driven. You should never need to touch a component.
 | --- | --- |
 | Change my name / tagline / location | `src/data/site.ts` → `siteConfig` |
 | Set my real email address | `src/data/site.ts` → `email: 'you@example.com'` |
-| Swap the resume file | replace `public/resume/AI-Enthusiast-Resume.pdf` |
+| Swap the resume file | replace `public/resume/Senthur-Murugan-Resume.pdf` |
 | Add / edit projects (title, tags, image, links) | `src/data/projects.ts` — set `url`/`repo` to enable the buttons |
 | Reorder or restyle the 8 skill cards | `src/data/skills.ts` (`accent` drives the neon hover colour) |
 | Edit research areas / objectives / stack | `src/data/research.ts` |
@@ -149,11 +150,13 @@ The form uses a three-level fallback chain, so it is never broken:
 All artwork is original and procedurally generated — re-run these if you want to tweak them:
 
 ```bash
-python3 scripts/generate-mri-visual.py   # → public/images/projects/brain-tumor-segmentation.jpg
-python3 scripts/generate-og-cover.py     # → public/images/og-cover.png
+python3 scripts/generate-mri-visual.py       # → public/images/projects/brain-tumor-segmentation.jpg
+python3 scripts/generate-pdfworld-visual.py  # → public/images/projects/pdfworld.jpg
+python3 scripts/generate-og-cover.py         # → public/images/og-cover.png
 
-# Resume: edit scripts/resume.txt, then
-cupsfilter -m application/pdf scripts/resume.txt > public/resume/AI-Enthusiast-Resume.pdf
+# Resume: the served PDF is the real supplied resume
+# (public/resume/Senthur-Murugan-Resume.pdf). To rebuild a plain-text version instead:
+cupsfilter -m application/pdf scripts/resume.txt > public/resume/Senthur-Murugan-Resume.pdf
 ```
 
 Requires Python 3 with `pillow` and `numpy` (both preinstalled on macOS).

@@ -53,14 +53,15 @@ export function Footer() {
               <li>Artificial Intelligence</li>
               <li>Machine Learning</li>
               <li>Deep Learning Research</li>
-              <li>Full-stack Development</li>
+              <li>Medical Image Analysis</li>
+              <li>Software Development</li>
             </ul>
           </div>
         </div>
 
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-7 sm:flex-row">
           <p className="font-mono text-[0.68rem] tracking-[0.14em] text-muted/70">
-            © {year} {siteConfig.name}. All rights reserved.
+            © {year} {siteConfig.fullName} · {siteConfig.name}. All rights reserved.
           </p>
           <p className="font-mono text-[0.68rem] tracking-[0.14em] text-muted/70">
             Built with React · TypeScript · Three.js · Tailwind CSS

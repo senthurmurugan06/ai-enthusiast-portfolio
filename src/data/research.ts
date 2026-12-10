@@ -21,7 +21,7 @@ export interface ResearchItem {
 export const research = {
   headline: 'Research & Innovation',
   intro:
-    'My research centres on making deep learning models more reliable for high-stakes medical image analysis — combining established segmentation architectures with attention mechanisms that capture wider anatomical context.',
+    'My research centres on making deep learning models more reliable for high-stakes medical image analysis — combining established segmentation architectures with attention mechanisms that capture wider anatomical context. Long-term direction: a regular Ph.D. pathway in AI/ML (an explored direction, not an enrolment).',
   areas: [
     {
       id: 'segmentation',
