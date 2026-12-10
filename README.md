@@ -2,6 +2,8 @@
 
 A dark, neon-purple/cyan single-page portfolio built with **React + TypeScript + Vite + Tailwind CSS**, featuring a **procedural Three.js scene** (VR-headset character, holographic brain, orbital rings, particle nebula), scroll-reveal animations, a validated contact form, and full responsive behaviour from 1920px down to 375px.
 
+**🟢 Live:** [ai-enthusiast-portfolio-ten.vercel.app](https://ai-enthusiast-portfolio-ten.vercel.app) · **📦 Repo:** [github.com/senthurmurugan06/ai-enthusiast-portfolio](https://github.com/senthurmurugan06/ai-enthusiast-portfolio)
+
 ![Hero — desktop](docs/screenshot-hero-desktop.png)
 
 ---
@@ -163,6 +165,16 @@ Requires Python 3 with `pillow` and `numpy` (both preinstalled on macOS).
 
 ## Deployment (Vercel)
 
+**This repo is deployed and verified:**
+
+| | |
+| --- | --- |
+| Production URL | https://ai-enthusiast-portfolio-ten.vercel.app |
+| Project | `senthur-murugan-s-projects/ai-enthusiast-portfolio` |
+| GitHub repo | https://github.com/senthurmurugan06/ai-enthusiast-portfolio |
+
+> Note: the shorter `ai-enthusiast-portfolio.vercel.app` alias is claimed by an unrelated account on Vercel, so the canonical/OG URLs in `index.html` point at the `-ten` production URL above. If you rename the project, update `index.html` and `src/data/projects.ts` to match.
+
 ### Option A — Git integration (recommended)
 
 1. Push this repository to GitHub (see below).
@@ -198,7 +210,7 @@ git push -u origin main
 2. `npm run typecheck && npm run build` — both must pass.
 3. `npm run dev` and check the section you changed at 1440px **and** 375px.
 4. Commit with a meaningful message, push to `main`.
-5. Vercel rebuilds and deploys automatically (≈30–60s). Check the deployment log if it fails.
+5. Deploy: `vercel deploy --prod --yes` (≈30–60s). Or connect the GitHub repo in Vercel for auto-deploys on push. Check `vercel logs` if it fails.
 6. When screenshots change materially, refresh `docs/*.png` and this README updates itself visually.
 
 ## Troubleshooting & Vercel logs

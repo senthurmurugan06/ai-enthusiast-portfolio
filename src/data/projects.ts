@@ -68,7 +68,7 @@ export const projects: Project[] = [
     image: '/images/og-cover.png',
     imageAlt: 'Open Graph cover art for the AI Enthusiast portfolio website',
     imageBadge: 'this website',
-    url: null, // set to the real Vercel URL after the first deployment
+    url: 'https://ai-enthusiast-portfolio-ten.vercel.app',
     repo: 'https://github.com/senthurmurugan06/ai-enthusiast-portfolio',
     category: 'Web Project',
   },
